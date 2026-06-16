@@ -1,0 +1,99 @@
+/* Global theme — dark "guild hall" palette. */
+:root {
+  --bg: #0c0f17;
+  --panel: #151a26;
+  --panel-2: #1c2333;
+  --panel-3: #2a3346;
+  --border: #2b3447;
+  --text: #e7ecf5;
+  --muted: #8a94a8;
+  --gold: #ffce5c;
+  --accent: #7c5cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(140% 100% at 50% -10%, rgba(124, 92, 255, 0.14), transparent 50%),
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 206, 92, 0.07), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), #9b7dff);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(124, 92, 255, 0.35);
+}
+
+.btn.upgrade {
+  background: linear-gradient(135deg, var(--gold), #ffe09a);
+  border-color: transparent;
+  color: #2a2208;
+}
+
+.btn.big {
+  padding: 0.7rem 1.4rem;
+  font-size: 1.02rem;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--panel-3);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

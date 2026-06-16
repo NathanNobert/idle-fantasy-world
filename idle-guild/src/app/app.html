@@ -1,0 +1,59 @@
+<app-resource-bar />
+
+<main class="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-5 p-5 lg:grid-cols-[1fr_280px]">
+  <section class="min-w-0">
+    <nav class="mb-5 flex flex-wrap gap-2">
+      @for (t of tabs; track t.id) {
+        <button [class]="tab() === t.id ? tabActive : tabIdle" (click)="tab.set(t.id)">
+          <span class="text-[1.05rem]">{{ t.icon }}</span>
+          <span>{{ t.label }}</span>
+        </button>
+      }
+    </nav>
+
+    @switch (tab()) {
+      @case ('castle') {
+        <app-castle-panel />
+      }
+      @case ('world') {
+        <app-world-map-panel />
+      }
+      @case ('roster') {
+        <app-roster-panel />
+      }
+      @case ('relics') {
+        <app-relics-panel />
+      }
+      @case ('summon') {
+        <app-gacha-panel />
+      }
+      @case ('admin') {
+        <app-admin-panel />
+      }
+    }
+  </section>
+
+  <aside
+    class="flex max-h-[80vh] flex-col overflow-hidden rounded-2xl border border-edge bg-panel p-4 lg:sticky lg:top-5"
+  >
+    <h3 class="m-0 mb-3 text-[0.95rem]">📣 Activity</h3>
+    @if (store.log().length) {
+      <ul class="m-0 grid list-none gap-1.5 overflow-y-auto p-0">
+        @for (entry of store.log(); track $index) {
+          <li
+            class="animate-slide-in rounded-lg border border-edge bg-panel-2 px-[0.55rem] py-[0.4rem] text-[0.8rem] text-ink"
+          >
+            {{ entry }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-[0.82rem] text-muted">Nothing yet…</p>
+    }
+  </aside>
+</main>
+
+<app-combat-viewer />
+<app-champion-detail />
+<app-relic-picker />
+<app-run-summary />
